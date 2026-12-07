@@ -26,8 +26,16 @@ I'm taking the **Introduction to DevSecOps** course from Johns Hopkins Universit
 
 - Clean, fast user interfaces that respect the user's device
 - Automating repetitive work
-- Secure-by-default software and the "shift left" mindset
+- Clean energy
 - Learning how things work under the hood
+- Computers and advanced CPU fabrication
+
+## Hobbies
+
+- Chess
+- Swimming
+- Video games
+
 
 ## Find me
 
