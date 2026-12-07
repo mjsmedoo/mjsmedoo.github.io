@@ -1,0 +1,117 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* ---------------------------------------------------------------------------
+   Site customizations on top of the Minimal Mistakes "air" skin
+   --------------------------------------------------------------------------- */
+
+$brand: #1e3a5f;
+$accent: #2a9d8f;
+
+/* Coloured top bar */
+.masthead {
+  background-color: $brand;
+  border-bottom: 3px solid $accent;
+
+  .site-title,
+  .greedy-nav a,
+  .greedy-nav .visible-links a,
+  .search__toggle,
+  .greedy-nav__toggle {
+    color: #fff;
+  }
+
+  .greedy-nav {
+    background-color: $brand;
+  }
+
+  .greedy-nav .visible-links a:before {
+    background: $accent;
+  }
+
+  .navicon,
+  .navicon:before,
+  .navicon:after {
+    background: #fff;
+  }
+}
+
+/* Accent-coloured links and buttons */
+.page__content a,
+.archive__item-title a {
+  color: $accent;
+}
+
+.btn--primary,
+.page__hero-overlay .btn {
+  background-color: $accent;
+  border-color: $accent;
+  color: #fff;
+}
+
+/* Rounded cards for post teasers on the home page */
+.archive__item {
+  padding: 1em 1.25em;
+  margin-bottom: 1.25em;
+  border: 1px solid #e3e8ee;
+  border-radius: 10px;
+  transition: box-shadow 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.12);
+  }
+}
+
+/* Highlight box used on some pages */
+.callout {
+  padding: 1em 1.25em;
+  margin: 1.5em 0;
+  border-left: 4px solid $accent;
+  background: #f1f8f7;
+  border-radius: 6px;
+}
+
+/* Project cards */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1em;
+  margin: 1.5em 0;
+}
+
+.project-card {
+  padding: 1em 1.25em;
+  border: 1px solid #e3e8ee;
+  border-top: 4px solid $accent;
+  border-radius: 8px;
+
+  h3 {
+    margin-top: 0;
+  }
+
+  p {
+    font-size: 0.85em;
+    margin-bottom: 0.5em;
+  }
+
+  .stack {
+    font-size: 0.75em;
+    color: #6b7280;
+  }
+}
+
+/* Footer matches the top bar */
+.page__footer {
+  background-color: $brand;
+  color: #dbe4ee;
+
+  a {
+    color: #fff;
+  }
+}

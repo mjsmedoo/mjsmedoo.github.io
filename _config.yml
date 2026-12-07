@@ -1,0 +1,95 @@
+# ---------------------------------------------------------------------------
+#  GitHub username: mjsmedoo
+# ---------------------------------------------------------------------------
+url: "https://mjsmedoo.github.io"
+github_profile: "https://github.com/mjsmedoo"
+# ---------------------------------------------------------------------------
+
+# Site settings
+title: "Mohammed Shehadeh"
+subtitle: "Notes on software, DevSecOps and the tools I build"
+description: >-
+  A personal site and learning journal: Android and Windows projects,
+  plus notes from the Johns Hopkins "Introduction to DevSecOps" course.
+baseurl: ""            # leave empty for a username.github.io repository
+locale: "en-US"
+date_format: "%Y-%m-%d"
+words_per_minute: 200
+
+# Theme: Minimal Mistakes, loaded as a Jekyll Remote Theme
+# https://github.com/mmistakes/minimal-mistakes
+remote_theme: "mmistakes/minimal-mistakes@4.26.2"
+minimal_mistakes_skin: "air"
+search: true
+breadcrumbs: false
+
+# Author shown in the sidebar
+author:
+  name: "Mohammed Shehadeh"
+  bio: "Software developer building Android and Windows apps. Currently learning DevSecOps."
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/mjsmedoo"
+
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/mjsmedoo"
+
+# Build settings
+markdown: kramdown
+permalink: /:categories/:title/
+paginate: 5
+paginate_path: /page:num/
+timezone: "UTC"
+
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-paginate
+  - jekyll-sitemap
+  - jekyll-feed
+  - jekyll-seo-tag
+
+include:
+  - _pages
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - .bundle
+  - vendor
+  - node_modules
+  - .sass-cache
+  - .jekyll-cache
+
+# Archives built with plain Liquid (no extra plugin needed)
+category_archive:
+  type: liquid
+  path: /categories/
+tag_archive:
+  type: liquid
+  path: /tags/
+
+# Front matter defaults
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: single
+      author_profile: true
+      read_time: true
+      show_date: true
+      share: true
+      related: true
+      toc: false
+  - scope:
+      path: "_pages"
+      type: pages
+    values:
+      layout: single
+      author_profile: true
