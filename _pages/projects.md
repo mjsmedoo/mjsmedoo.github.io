@@ -12,6 +12,7 @@ A selection of the apps and tools I've been building. Most of them started as "I
     <h3>Battery Info</h3>
     <p>Live battery details (health, temperature, voltage, charge rate) with a floating overlay and a home-screen widget that always show the same numbers.</p>
     <span class="stack">Java · Android widgets · Overlays</span>
+    <span class="stack"><a href="https://play.google.com/store/apps/details?id=medo.batteryinfo" target="_blank">Get it on Google Play</a></span>
   </div>
   <div class="project-card">
     <h3>ClipCut</h3>
@@ -34,8 +35,8 @@ A selection of the apps and tools I've been building. Most of them started as "I
 
 <div class="project-grid">
   <div class="project-card">
-    <h3>CleanSweep</h3>
-    <p>Finds duplicate pictures (by visual similarity) and duplicate files (by hash), and cleans Windows cache folders.</p>
+    <h3>Windows Suit</h3>
+    <p>Finds duplicate pictures (by visual similarity) and duplicate files (by hash), and cleans Windows cache folders, QR Generator & Scanner.</p>
     <span class="stack">C# · WPF · .NET 9</span>
   </div>
   <div class="project-card">
