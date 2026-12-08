@@ -1,0 +1,56 @@
+# Builds the Jekyll site and checks every link, image and script in the
+# generated HTML with HTMLProofer (https://github.com/gjtorikian/html-proofer).
+# A broken internal link, a missing page or a dead external link fails the
+# check, and branch protection stops the pull request from being merged.
+name: Check links
+
+on:
+  pull_request:            # give feedback on every proposed change
+  push:
+    branches: [main]       # re-check what is actually published
+  schedule:
+    - cron: "0 6 * * 1"    # every Monday 06:00 UTC: external sites change even when this repo doesn't
+  workflow_dispatch:       # allow a manual run from the Actions tab
+
+# Least privilege: the job only needs to read the repository.
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the run it replaces.
+concurrency:
+  group: check-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check-links:
+    name: Build site and check links
+    runs-on: ubuntu-latest
+    env:
+      JEKYLL_ENV: production
+      PAGES_REPO_NWO: ${{ github.repository }}
+      JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby and install gems
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build the site with Jekyll
+        run: bundle exec jekyll build
+
+      # --swap-urls     links to https://mjsmedoo.github.io/... are checked against
+      #                 this build, so new pages in a pull request are found
+      # --ignore-status-codes
+      #                 0 = timeout, 403/429 = site blocks automated requests,
+      #                 999 = LinkedIn's bot response; none of these mean the link is broken
+      # --ignore-urls   social share buttons, which always refuse robots
+      - name: Check links with HTMLProofer
+        run: >
+          bundle exec htmlproofer ./_site
+          --swap-urls '^https\://mjsmedoo\.github\.io:'
+          --ignore-status-codes '0,403,429,999'
+          --ignore-urls '/twitter\.com/,/x\.com/,/facebook\.com/,/linkedin\.com/'
