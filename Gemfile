@@ -3,7 +3,7 @@ source "https://rubygems.org"
 # GitHub Pages gem: pins Jekyll and every plugin to the exact versions
 # GitHub Pages uses, so the local preview matches the live site.
 # https://github.com/github/pages-gem
-gem "github-pages", group: :jekyll_plugins
+gem "github-pages", "~> 232", group: :jekyll_plugins
 
 group :jekyll_plugins do
   gem "jekyll-include-cache"   # needed by the Minimal Mistakes remote theme
