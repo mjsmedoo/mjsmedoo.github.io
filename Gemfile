@@ -9,6 +9,11 @@ group :jekyll_plugins do
   gem "jekyll-include-cache"   # needed by the Minimal Mistakes remote theme
 end
 
+# Link checker run by .github/workflows/check-links.yml
+group :test do
+  gem "html-proofer", "~> 5.0"
+end
+
 # Windows and JRuby do not include zoneinfo files, so bundle the tzinfo-data gem
 # and associated library.
 platforms :mingw, :x64_mingw, :mswin, :jruby do
